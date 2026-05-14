@@ -6,99 +6,7 @@
 <title>Message Gateway - AI智能消息网关系统</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#080810;--surface:#0e0e1a;--border:rgba(0,212,255,.08);
-  --cyan:#00d4ff;--amber:#ffa500;--green:#00ff88;--rose:#ff4d6a;
-  --purple:#a855f7;--blue:#3b82f6;
-  --text:#e2e8f0;--muted:#64748b;--dim:#334155;
-}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-snap-type:y proximity}
-body{font-family:'Sora',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.6}
-section{scroll-snap-align:start}
-code,pre,.mono{font-family:'JetBrains Mono',monospace}
-
-#particles{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none}
-.grid-bg{background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:48px 48px}
-
-.glow-cyan{text-shadow:0 0 20px rgba(0,212,255,.4)}
-.glow-amber{text-shadow:0 0 20px rgba(255,165,0,.4)}
-
-.gradient-text{background:linear-gradient(135deg,var(--cyan),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-
-.fade-in{opacity:0;transform:translateY(24px);transition:all .6s cubic-bezier(.4,0,.2,1)}
-.fade-in.visible{opacity:1;transform:translateY(0)}
-
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-.float{animation:float 3s ease-in-out infinite}
-
-@keyframes slideUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-
-@keyframes pulse{0%,100%{opacity:.5}50%{opacity:1}}
-
-@keyframes routeFlow{
-  0%{stroke-dashoffset:40;opacity:0}
-  20%{opacity:1}
-  80%{opacity:1}
-  100%{stroke-dashoffset:0;opacity:0}
-}
-
-@keyframes nodeGlow{
-  0%{filter:drop-shadow(0 0 2px currentColor)}
-  50%{filter:drop-shadow(0 0 12px currentColor)}
-  100%{filter:drop-shadow(0 0 2px currentColor)}
-}
-
-/* Chat */
-.chat-win{background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
-.chat-hdr{background:rgba(14,14,26,.95);padding:10px 14px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--border);flex-shrink:0}
-.chat-body{padding:12px;flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:6px}
-.msg-u{background:linear-gradient(135deg,#1e40af,#2563eb);border-radius:14px 14px 4px 14px;padding:10px 14px;margin-left:32px;max-width:78%;font-size:14px;line-height:1.6;align-self:flex-end;animation:slideUp .35s ease-out forwards;opacity:0}
-.msg-a{background:rgba(20,25,45,.95);border:1px solid rgba(0,212,255,.08);border-radius:14px 14px 14px 4px;padding:10px 14px;margin-right:32px;max-width:82%;font-size:14px;line-height:1.6;align-self:flex-start;animation:slideUp .35s ease-out forwards;opacity:0}
-.msg-s{background:rgba(0,212,255,.04);border:1px solid rgba(0,212,255,.1);border-radius:6px;padding:6px 12px;font-size:12px;color:var(--cyan);text-align:center;align-self:center;animation:slideUp .35s ease-out forwards;opacity:0}
-.msg-card{align-self:flex-start;max-width:82%;animation:slideUp .35s ease-out forwards;opacity:0}
-.msg-file{align-self:flex-end;max-width:78%;animation:slideUp .35s ease-out forwards;opacity:0}
-
-@keyframes dotPulse{0%,80%,100%{opacity:.2}40%{opacity:1}}
-.dot-pulse span:nth-child(1){animation:dotPulse 1.4s infinite 0s}
-.dot-pulse span:nth-child(2){animation:dotPulse 1.4s infinite .2s}
-.dot-pulse span:nth-child(3){animation:dotPulse 1.4s infinite .4s}
-
-/* Right panel */
-.panel{background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
-.panel-hdr{background:rgba(14,14,26,.95);padding:8px 14px;border-bottom:1px solid var(--border);flex-shrink:0}
-.panel-body{padding:12px;flex:1;overflow-y:auto}
-
-.tab{padding:6px 14px;border-radius:5px;font-size:12px;font-weight:500;cursor:pointer;transition:all .25s;border:1px solid transparent;background:transparent;color:var(--muted);font-family:'Sora',sans-serif}
-.tab.active{background:rgba(0,212,255,.08);border-color:rgba(0,212,255,.2);color:var(--cyan)}
-
-.step{display:flex;gap:10px;padding:7px 10px;border-radius:6px;transition:all .3s;border:1px solid transparent}
-.step.active{background:rgba(0,212,255,.06);border-color:rgba(0,212,255,.15)}
-.step.done{opacity:.4}
-.step-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:5px}
-
-.state-tag{display:inline-flex;padding:2px 6px;border-radius:3px;font-size:9px;font-weight:600;letter-spacing:.5px;font-family:'JetBrains Mono',monospace}
-.s-pending{background:rgba(100,116,139,.12);color:#94a3b8}
-.s-waiting{background:rgba(255,165,0,.1);color:var(--amber)}
-.s-processing{background:rgba(0,212,255,.1);color:var(--cyan)}
-.s-confirming{background:rgba(168,85,247,.1);color:var(--purple)}
-.s-completed{background:rgba(0,255,136,.1);color:var(--green)}
-
-.data-row{padding:6px 8px;border-radius:5px;background:rgba(0,212,255,.02);border:1px solid var(--border);margin-bottom:4px;font-size:10px}
-
-/* Routing SVG */
-.route-line{stroke-dasharray:8 4;stroke-dashoffset:0;transition:all .5s}
-.route-line.active{stroke-dashoffset:40;animation:routeFlow 1.5s linear infinite}
-.route-node{transition:all .4s}
-.route-node.active{animation:nodeGlow 1.5s ease-in-out infinite}
-
-::-webkit-scrollbar{width:3px}
-::-webkit-scrollbar-track{background:transparent}
-::-webkit-scrollbar-thumb{background:var(--dim);border-radius:2px}
-
-.section-div{height:1px;background:linear-gradient(90deg,transparent,rgba(0,212,255,.15),transparent);margin:0 auto;width:85%}
-</style>
+<link rel="stylesheet" href="styles.css">
 <script>
 tailwind.config={theme:{extend:{colors:{dark:{950:'#080810',900:'#0e0e1a',800:'#14142a',700:'#1a1a30'}}}}}
 </script>
@@ -119,7 +27,7 @@ tailwind.config={theme:{extend:{colors:{dark:{950:'#080810',900:'#0e0e1a',800:'#
   </div>
 </nav>
 
-<!-- Hero -->
+<!-- ===== HERO ===== -->
 <section class="relative min-h-[85vh] flex items-center justify-center px-6">
   <div class="relative z-10 text-center max-w-3xl mx-auto">
     <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-cyan-500/20 bg-cyan-500/[.06] mb-6 float">
@@ -164,41 +72,39 @@ tailwind.config={theme:{extend:{colors:{dark:{950:'#080810',900:'#0e0e1a',800:'#
             <div class="text-white text-sm font-semibold">AI 助手</div>
             <div class="text-gray-500 text-xs">智能网关 · 连接多个业务 Agent</div>
           </div>
-          <button onclick="runDemo()" class="px-3 py-1.5 bg-cyan-500/10 border border-cyan-500/20 rounded text-cyan-300 text-xs hover:bg-cyan-500/20 transition-colors">重播</button>
+          <button onclick="runDemo()" class="btn-shine px-3 py-1.5 bg-cyan-500/10 border border-cyan-500/20 rounded text-cyan-300 text-xs hover:bg-cyan-500/20 transition-colors">重播</button>
         </div>
         <div class="chat-body" id="chat"></div>
       </div>
 
-      <!-- CENTER: Routing -->
+      <!-- CENTER: Routing SVG with draw animation -->
       <div class="hidden lg:flex flex-col items-center justify-center">
         <div class="text-xs text-gray-500 mb-2 font-medium">AI 路由</div>
         <svg width="120" height="500" viewBox="0 0 120 500" id="route-svg">
           <!-- Gateway node -->
-          <g class="route-node" id="node-gw">
+          <g id="node-gw">
             <rect x="20" y="210" width="80" height="36" rx="8" fill="rgba(0,212,255,.08)" stroke="rgba(0,212,255,.3)" stroke-width="1"/>
             <text x="60" y="232" text-anchor="middle" fill="#00d4ff" font-size="11" font-family="Sora" font-weight="600">AI Gateway</text>
           </g>
 
-          <!-- Line to attendance Agent (left) -->
-          <g>
-            <path class="route-line" id="route-att" d="M40 210 C40 160, 30 120, 30 80" stroke="var(--amber)" stroke-width="1.5" fill="none" opacity=".15"/>
-            <circle id="dot-att" r="3" fill="var(--amber)" opacity="0"><animate attributeName="opacity" values="0;0;0" dur="2s"/></circle>
-          </g>
+          <!-- Path to attendance Agent -->
+          <path class="route-path" id="route-att-path" d="M40 210 C40 160, 30 120, 30 80" stroke="var(--amber)" stroke-width="2" fill="none" opacity=".3"/>
           <!-- Attendance Agent node -->
-          <g class="route-node" id="node-att">
+          <g id="node-att">
             <rect x="5" y="40" width="90" height="32" rx="7" fill="rgba(255,165,0,.06)" stroke="rgba(255,165,0,.2)" stroke-width="1"/>
             <text x="50" y="60" text-anchor="middle" fill="#ffa500" font-size="11" font-family="Sora" font-weight="600">考勤 Agent</text>
+            <circle class="route-node-pop" id="node-att-pop" cx="50" cy="56" r="4" fill="var(--amber)"/>
+            <circle class="route-glow-circle" id="node-att-glow" cx="50" cy="56" r="12" fill="var(--amber)" opacity=".18"/>
           </g>
 
-          <!-- Line to entry card Agent (right) -->
-          <g>
-            <path class="route-line" id="route-ec" d="M80 246 C80 300, 90 350, 90 410" stroke="var(--green)" stroke-width="1.5" fill="none" opacity=".15"/>
-            <circle id="dot-ec" r="3" fill="var(--green)" opacity="0"><animate attributeName="opacity" values="0;0;0" dur="2s"/></circle>
-          </g>
+          <!-- Path to entry card Agent -->
+          <path class="route-path" id="route-ec-path" d="M80 246 C80 300, 90 350, 90 410" stroke="var(--green)" stroke-width="2" fill="none" opacity=".3"/>
           <!-- Entry Card Agent node -->
-          <g class="route-node" id="node-ec">
+          <g id="node-ec">
             <rect x="15" y="410" width="90" height="32" rx="7" fill="rgba(0,255,136,.06)" stroke="rgba(0,255,136,.2)" stroke-width="1"/>
             <text x="60" y="430" text-anchor="middle" fill="#00ff88" font-size="11" font-family="Sora" font-weight="600">入境卡 Agent</text>
+            <circle class="route-node-pop" id="node-ec-pop" cx="60" cy="426" r="4" fill="var(--green)"/>
+            <circle class="route-glow-circle" id="node-ec-glow" cx="60" cy="426" r="12" fill="var(--green)" opacity=".18"/>
           </g>
 
           <!-- Input arrow -->
@@ -211,7 +117,6 @@ tailwind.config={theme:{extend:{colors:{dark:{950:'#080810',900:'#0e0e1a',800:'#
 
       <!-- RIGHT: Status -->
       <div class="flex flex-col gap-3">
-        <!-- Task status panel -->
         <div class="panel flex-1" style="min-height:0">
           <div class="panel-hdr">
             <div class="flex gap-1.5">
@@ -231,7 +136,7 @@ tailwind.config={theme:{extend:{colors:{dark:{950:'#080810',900:'#0e0e1a',800:'#
   </div>
 </section>
 
-<!-- AI Capabilities -->
+<!-- ===== AI CAPABILITIES ===== -->
 <section class="relative py-12 px-6">
   <div class="section-div mb-8"></div>
   <div class="max-w-5xl mx-auto">
@@ -240,47 +145,65 @@ tailwind.config={theme:{extend:{colors:{dark:{950:'#080810',900:'#0e0e1a',800:'#
       <p class="text-gray-400 text-sm">不是关键词匹配，是真正的语义理解与业务推理</p>
     </div>
     <div class="grid md:grid-cols-3 gap-4">
-      <div class="fade-in bg-dark-800/40 border border-white/[.04] rounded-xl p-5 hover:border-cyan-500/15 transition-colors">
-        <div class="w-9 h-9 rounded-lg bg-cyan-500/10 flex items-center justify-center mb-3">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+      <div class="glass-card fade-in rounded-2xl p-5">
+        <div class="card-glow-el"></div>
+        <div class="relative z-[1]">
+          <div class="w-9 h-9 rounded-lg bg-cyan-500/10 flex items-center justify-center mb-3">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+          </div>
+          <h3 class="text-white font-semibold text-sm mb-2">智能路由</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">一个网关窗口，AI 根据消息内容自动路由到考勤、出差等不同 Agent。用户无需切换窗口。</p>
         </div>
-        <h3 class="text-white font-semibold text-sm mb-2">智能路由</h3>
-        <p class="text-gray-400 text-sm leading-relaxed">一个网关窗口，AI 根据消息内容自动路由到考勤、出差等不同 Agent。用户无需切换窗口。</p>
       </div>
-      <div class="fade-in bg-dark-800/40 border border-white/[.04] rounded-xl p-5 hover:border-amber-500/15 transition-colors">
-        <div class="w-9 h-9 rounded-lg bg-amber-500/10 flex items-center justify-center mb-3">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <div class="glass-card fade-in rounded-2xl p-5">
+        <div class="card-glow-el"></div>
+        <div class="relative z-[1]">
+          <div class="w-9 h-9 rounded-lg bg-amber-500/10 flex items-center justify-center mb-3">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <h3 class="text-white font-semibold text-sm mb-2">多轮对话融合</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">AI 对全部历史对话合并分析，支持补充、修正、覆盖三种语义。信息不完整时主动追问。</p>
         </div>
-        <h3 class="text-white font-semibold text-sm mb-2">多轮对话融合</h3>
-        <p class="text-gray-400 text-sm leading-relaxed">AI 对全部历史对话合并分析，支持补充、修正、覆盖三种语义。信息不完整时主动追问。</p>
       </div>
-      <div class="fade-in bg-dark-800/40 border border-white/[.04] rounded-xl p-5 hover:border-green-500/15 transition-colors">
-        <div class="w-9 h-9 rounded-lg bg-green-500/10 flex items-center justify-center mb-3">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      <div class="glass-card fade-in rounded-2xl p-5">
+        <div class="card-glow-el"></div>
+        <div class="relative z-[1]">
+          <div class="w-9 h-9 rounded-lg bg-green-500/10 flex items-center justify-center mb-3">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3 class="text-white font-semibold text-sm mb-2">结构化输出与校验</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">AI 输出结构化数据，自动校验完整性、检测幻觉、遗漏检测。最多重试 3 次保证准确。</p>
         </div>
-        <h3 class="text-white font-semibold text-sm mb-2">结构化输出与校验</h3>
-        <p class="text-gray-400 text-sm leading-relaxed">AI 输出结构化数据，自动校验完整性、检测幻觉、遗漏检测。最多重试 3 次保证准确。</p>
       </div>
-      <div class="fade-in bg-dark-800/40 border border-white/[.04] rounded-xl p-5 hover:border-purple-500/15 transition-colors">
-        <div class="w-9 h-9 rounded-lg bg-purple-500/10 flex items-center justify-center mb-3">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--purple)" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+      <div class="glass-card fade-in rounded-2xl p-5">
+        <div class="card-glow-el"></div>
+        <div class="relative z-[1]">
+          <div class="w-9 h-9 rounded-lg bg-purple-500/10 flex items-center justify-center mb-3">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--purple)" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          </div>
+          <h3 class="text-white font-semibold text-sm mb-2">任务生命周期</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">任务经历 5 种状态流转。支持 TTL 过期、重复提醒、卡片超时自动过期。</p>
         </div>
-        <h3 class="text-white font-semibold text-sm mb-2">任务生命周期</h3>
-        <p class="text-gray-400 text-sm leading-relaxed">任务经历 5 种状态流转。支持 TTL 过期、重复提醒、卡片超时自动过期。</p>
       </div>
-      <div class="fade-in bg-dark-800/40 border border-white/[.04] rounded-xl p-5 hover:border-rose-500/15 transition-colors">
-        <div class="w-9 h-9 rounded-lg bg-rose-500/10 flex items-center justify-center mb-3">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--rose)" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      <div class="glass-card fade-in rounded-2xl p-5">
+        <div class="card-glow-el"></div>
+        <div class="relative z-[1]">
+          <div class="w-9 h-9 rounded-lg bg-rose-500/10 flex items-center justify-center mb-3">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--rose)" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </div>
+          <h3 class="text-white font-semibold text-sm mb-2">二阶段确认</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">Agent 处理结果不直接入库，推送确认卡片。用户确认后才写入数据库。全程幂等。</p>
         </div>
-        <h3 class="text-white font-semibold text-sm mb-2">二阶段确认</h3>
-        <p class="text-gray-400 text-sm leading-relaxed">Agent 处理结果不直接入库，推送确认卡片。用户确认后才写入数据库。全程幂等。</p>
       </div>
-      <div class="fade-in bg-dark-800/40 border border-white/[.04] rounded-xl p-5 hover:border-blue-500/15 transition-colors">
-        <div class="w-9 h-9 rounded-lg bg-blue-500/10 flex items-center justify-center mb-3">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2L15 22L11 13L2 9L22 2Z"/></svg>
+      <div class="glass-card fade-in rounded-2xl p-5">
+        <div class="card-glow-el"></div>
+        <div class="relative z-[1]">
+          <div class="w-9 h-9 rounded-lg bg-blue-500/10 flex items-center justify-center mb-3">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2L15 22L11 13L2 9L22 2Z"/></svg>
+          </div>
+          <h3 class="text-white font-semibold text-sm mb-2">数据全链路</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">每条消息入站/出站落库，任务历史完整记录，业务数据自动持久化。可追溯、可审计。</p>
         </div>
-        <h3 class="text-white font-semibold text-sm mb-2">数据全链路</h3>
-        <p class="text-gray-400 text-sm leading-relaxed">每条消息入站/出站落库，任务历史完整记录，业务数据自动持久化。可追溯、可审计。</p>
       </div>
     </div>
   </div>
@@ -290,201 +213,6 @@ tailwind.config={theme:{extend:{colors:{dark:{950:'#080810',900:'#0e0e1a',800:'#
   <p class="text-gray-600 text-xs">Message Gateway · AI-Driven Intelligent Message Processing</p>
 </footer>
 
-<script>
-// ===== Particles =====
-const C=document.getElementById('particles'),X=C.getContext('2d');
-let P=[],M={x:null,y:null};
-function rz(){C.width=innerWidth;C.height=innerHeight}rz();onresize=rz;
-onmousemove=e=>{M.x=e.clientX;M.y=e.clientY};
-class Pt{constructor(){this.x=Math.random()*C.width;this.y=Math.random()*C.height;this.r=Math.random()*.8+.3;this.sx=(Math.random()-.5)*.25;this.sy=(Math.random()-.5)*.25;this.o=Math.random()*.2+.05;this.c=['#00d4ff','#a855f7','#3b82f6'][~~(Math.random()*3)]}update(){this.x+=this.sx;this.y+=this.sy;if(this.x<0||this.x>C.width)this.sx*=-1;if(this.y<0||this.y>C.height)this.sy*=-1;if(M.x){const dx=M.x-this.x,dy=M.y-this.y,d=Math.sqrt(dx*dx+dy*dy);if(d<100){this.x-=dx*.005;this.y-=dy*.005}}}draw(){X.beginPath();X.arc(this.x,this.y,this.r,0,Math.PI*2);X.fillStyle=this.c;X.globalAlpha=this.o;X.fill()}}
-for(let i=0;i<50;i++)P.push(new Pt);
-!function anim(){X.clearRect(0,0,C.width,C.height);P.forEach(p=>{p.update();p.draw()});for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){const dx=P[i].x-P[j].x,dy=P[i].y-P[j].y,d=Math.sqrt(dx*dx+dy*dy);if(d<90){X.beginPath();X.moveTo(P[i].x,P[i].y);X.lineTo(P[j].x,P[j].y);X.strokeStyle='#00d4ff';X.globalAlpha=.02*(1-d/90);X.lineWidth=.4;X.stroke()}}X.globalAlpha=1;requestAnimationFrame(anim)}();
-
-// Scroll
-const fadeObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')}),{threshold:.1});
-document.querySelectorAll('.fade-in').forEach(el=>fadeObs.observe(el));
-
-// ===== DEMO =====
-const STEPS=[
-  {id:'detect-att',label:'检测考勤异常',desc:'扫描异常记录',c:'var(--amber)',icon:'⚡'},
-  {id:'push-att',label:'推送考勤通知',desc:'飞书主动推送',c:'var(--amber)',icon:'📤'},
-  {id:'detect-ec',label:'检测出差行程',desc:'扫描泰国出差记录',c:'var(--green)',icon:'✈️'},
-  {id:'push-ec',label:'推送入境卡提醒',desc:'发送模板PDF',c:'var(--green)',icon:'📄'},
-  {id:'route-att',label:'路由 → 考勤Agent',desc:'语义理解 + 任务归属',c:'var(--amber)',icon:'🔀'},
-  {id:'chat-att',label:'考勤多轮对话',desc:'信息收集与融合',c:'var(--cyan)',icon:'💬'},
-  {id:'forward-att',label:'考勤Agent处理',desc:'解析+校验+生成记录',c:'var(--amber)',icon:'⚙️'},
-  {id:'route-ec',label:'路由 → 入境卡Agent',desc:'附件识别 + 任务归属',c:'var(--green)',icon:'🔀'},
-  {id:'forward-ec',label:'入境卡Agent处理',desc:'文件存储+记录创建',c:'var(--green)',icon:'⚙️'},
-  {id:'confirm-all',label:'用户确认',desc:'卡片确认落库',c:'var(--purple)',icon:'✅'},
-  {id:'done',label:'流程完成',desc:'两个任务全部完成',c:'var(--green)',icon:'🎉'},
-];
-
-const DEMO=[
-  // 1. Detect attendance anomaly
-  {t:0,chat:null,r:{step:0}},
-  {t:600,chat:{t:'s',x:'⚡ 系统检测到考勤异常 · E2024001 · 5月12日下午未刷卡'},r:{step:0}},
-
-  // 2. Push attendance notification
-  {t:1400,chat:{t:'a',x:'你好！系统检测到你 <b>5月12日（周一）下午</b>有考勤异常 📋\n\n未刷卡记录需要处理，请问你需要<b>补卡</b>还是<b>请假</b>？'},r:{step:1,route:'att',state:{task:'att',s:'waiting',l:'等待用户回复'},data:{t:'task_history',a:'INSERT',d:'创建考勤异常任务',f:'task_id, employee_code, service_type=attendance'}}},
-
-  // 3. Detect Thailand trip
-  {t:3000,chat:{t:'s',x:'✈️ 系统检测到出差行程 · E2024001 · 5月16日前往泰国'},r:{step:2}},
-
-  // 4. Push entry card reminder
-  {t:3800,chat:{t:'a',x:'另外，你 <b>5月16日</b>有前往<b>泰国</b>的出差行程 ✈️\n\n请提前准备好入境卡材料（TDAC），填写完成后在本窗口直接上传 PDF 文件即可。'},r:{step:3,route:null,state:{task:'ec',s:'waiting',l:'等待用户上传'},data:{t:'task_history',a:'INSERT',d:'创建入境卡任务',f:'task_id, service_type=business_trip, task_type=entry_card'}}},
-  {t:4200,chat:{t:'file',x:'TDAC入境卡填写手册.pdf',sz:'2.4 MB'},r:null},
-
-  // 5. User replies about attendance → ROUTING
-  {t:6000,chat:{t:'u',x:'补卡，我下午上班了的'},r:{step:4,route:'att'}},
-  {t:6500,chat:null,r:{step:5,data:{t:'conversation_message',a:'INSERT',d:'记录用户回复 → 归属考勤任务',f:'direction=inbound, task_id=att_001'}}},
-  {t:7000,chat:{t:'think'}},
-  {t:8000,chat:{t:'a',x:'好的，需要补卡 ✅\n\n请问你下午的<b>上班时间</b>和<b>下班时间</b>分别是几点？ 🕐'},r:null},
-
-  // 6. User uploads PDF → ROUTING
-  {t:10000,chat:{t:'file-upload',x:'TDAC_张三_20260516.pdf',sz:'1.8 MB'},r:{step:7,route:'ec',data:{t:'conversation_message',a:'INSERT',d:'用户上传PDF → 归属入境卡任务',f:'direction=inbound, content_type=file, task_id=ec_001'}}},
-  {t:10500,chat:{t:'s',x:'🔀 消息已路由至入境卡 Agent'},r:{step:8}},
-  {t:11000,chat:{t:'think'}},
-  {t:12000,chat:{t:'a',x:'文件已收到 ✅\n\n您上传了：<b>TDAC_张三_20260516.pdf</b>\n\n请在卡片中点击确认以完成提交。'},r:{step:8,state:{task:'ec',s:'confirming',l:'等待用户确认'},data:{t:'entry_card_submissions',a:'INSERT',d:'写入入境卡提交记录',f:'file_name, file_path, status=pending_confirmation'}}},
-  {t:12500,chat:{t:'card-ec'},r:null},
-
-  // 7. User provides time → back to attendance
-  {t:14500,chat:{t:'u',x:'下午2点上班，6点下班'},r:{step:4,route:'att',data:{t:'conversation_message',a:'INSERT',d:'用户补充时间 → 归属考勤任务',f:'direction=inbound, task_id=att_001'}}},
-  {t:15000,chat:{t:'think'}},
-  {t:16000,chat:{t:'a',x:'信息完整！正在为你生成补卡记录 ⏳'},r:{step:6,state:{task:'att',s:'processing',l:'Agent处理中'},data:{t:'task_history',a:'UPDATE',d:'更新任务状态为 processing',f:'status=processing, aggregated_content'}}},
-  {t:17000,chat:{t:'s',x:'⚙️ 考勤 Agent 处理中 · LLM解析 · 校验 · 生成补卡记录'},r:{step:6,data:{t:'abnormal_records',a:'UPDATE',d:'写入补卡草稿',f:'record_payload.fill_items=[{category:补卡, time:18:00}]'}}},
-  {t:18000,chat:{t:'s',x:'✅ 考勤 Agent 处理完成 · 工时: 4.0h · 校验通过'},r:{step:6,state:{task:'att',s:'confirming',l:'等待用户确认'},data:{t:'task_history',a:'UPDATE',d:'更新任务状态为 awaiting_confirmation',f:'status=awaiting_confirmation'}}},
-  {t:18500,chat:{t:'a',x:'补卡记录已生成 ✅'},r:null},
-  {t:19000,chat:{t:'card-att'},r:null},
-
-  // 8. User confirms both
-  {t:21500,chat:{t:'s',x:'👤 用户确认了考勤补卡'},r:{step:9,route:'att',state:{task:'att',s:'completed',l:'已完成'},data:{t:'abnormal_records',a:'UPDATE',d:'确认落库 all_filled=true',f:'all_filled=true'}}},
-  {t:22000,chat:{t:'a',x:'补卡完成！已提交至考勤系统 🎉\n<b>5月12日 14:00-18:00（4.0小时）</b>'},r:null},
-
-  {t:23500,chat:{t:'s',x:'👤 用户确认了入境卡提交'},r:{step:9,route:'ec',state:{task:'ec',s:'completed',l:'已完成'},data:{t:'entry_card_submissions',a:'UPDATE',d:'确认落库 status=confirmed',f:'status=confirmed'}}},
-  {t:24000,chat:{t:'a',x:'入境卡提交完成！材料已归档 📄\n<b>TDAC_张三_20260516.pdf</b>'},r:{step:10}},
-  {t:25000,chat:{t:'s',x:'✅ 两个任务全部完成 · 全程自动 · 0人工干预'},r:null},
-];
-
-let stepIdx=-1,stateList=[],dataList=[];
-const $=id=>document.getElementById(id);
-
-function renderSteps(){
-  const c=$('tab-flow');
-  c.innerHTML=STEPS.map((s,i)=>{
-    const cls=i<stepIdx?'done':i===stepIdx?'active':'';
-    return `<div class="step ${cls}" id="st-${i}"><div class="step-dot" style="background:${s.c};${i===stepIdx?'box-shadow:0 0 6px '+s.c:''}"></div><div class="min-w-0"><div class="flex items-center gap-1.5"><span class="text-xs">${s.icon}</span><span class="text-xs font-medium ${i<=stepIdx?'text-white':'text-gray-600'}">${s.label}</span></div><div class="text-[11px] ${i<=stepIdx?'text-gray-500':'text-gray-700'}">${s.desc}</div></div></div>`
-  }).join('');
-}
-
-function addState(s){
-  const c=$('tab-state');
-  const sc={pending:'s-pending',waiting:'s-waiting',processing:'s-processing',confirming:'s-confirming',completed:'s-completed'};
-  const icons={att:'📋',ec:'📄'};
-  c.innerHTML+=`<div class="p-2.5 rounded-lg bg-dark-800/50 border border-white/[.04]" style="animation:slideUp .3s ease-out forwards;opacity:0"><div class="flex items-center gap-2 mb-1.5"><span>${icons[s.task]||''}</span><span class="text-xs text-gray-400 font-medium">${s.task==='att'?'考勤任务':'入境卡任务'}</span></div><div class="flex items-center gap-2"><span class="state-tag ${sc[s.s]}">${s.s}</span><span class="text-[11px] text-gray-500">${s.l}</span></div></div>`;
-}
-
-function addData(d){
-  const c=$('tab-data');
-  const ac=d.a==='INSERT'?'text-green-400':'text-cyan-400';
-  c.innerHTML+=`<div class="data-row" style="animation:slideUp .3s ease-out forwards;opacity:0"><div class="flex items-center gap-2 mb-0.5"><span class="${ac} mono text-[11px] font-bold">${d.a}</span><span class="text-amber-400 mono text-[11px]">${d.t}</span></div><div class="text-gray-400 text-xs">${d.d}</div><div class="text-gray-600 mono text-[10px] mt-0.5">${d.f}</div></div>`;
-}
-
-function addChat(m){
-  const c=$('chat');
-  const d=document.createElement('div');
-  if(m.t==='u'){d.className='msg-u';d.textContent=m.x}
-  else if(m.t==='a'){d.className='msg-a';d.innerHTML=m.x}
-  else if(m.t==='s'){d.className='msg-s';d.textContent=m.x}
-  else if(m.t==='think'){d.className='msg-a';d.id='thk';d.innerHTML='<div class="dot-pulse flex gap-1"><span class="w-1.5 h-1.5 rounded-full bg-gray-500 inline-block"></span><span class="w-1.5 h-1.5 rounded-full bg-gray-500 inline-block"></span><span class="w-1.5 h-1.5 rounded-full bg-gray-500 inline-block"></span></div>'}
-  else if(m.t==='file'||m.t==='file-upload'){
-    const isUpload=m.t==='file-upload';
-    d.className=isUpload?'msg-file':'msg-a';
-    d.style.maxWidth=isUpload?'78%':'82%';
-    d.style.marginRight=isUpload?'0':'32px';
-    d.style.marginLeft=isUpload?'32px':'0';
-    d.style.alignSelf=isUpload?'flex-end':'flex-start';
-    d.innerHTML=`<div class="flex items-center gap-2.5 ${isUpload?'bg-blue-600/15 border-blue-500/20':'bg-amber-600/10 border-amber-500/15'} border rounded-lg px-3.5 py-2.5"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="${isUpload?'#60a5fa':'#fbbf24'}" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg><div><div class="text-sm text-white">${m.x}</div><div class="text-xs text-gray-500">${m.sz} · ${isUpload?'用户上传':'系统发送'}</div></div></div>`
-  }
-  else if(m.t==='card-att'){
-    d.className='msg-card';
-    d.innerHTML=`<div class="bg-gradient-to-br from-amber-600/10 to-orange-600/10 border border-amber-500/20 rounded-xl p-4"><div class="text-center mb-3"><div class="text-amber-300 text-sm font-semibold">考勤补卡确认</div></div><div class="grid grid-cols-2 gap-2 text-xs mb-3"><div><span class="text-gray-500">类型</span> <span class="text-white">补卡</span></div><div><span class="text-gray-500">日期</span> <span class="text-white">2026-05-12</span></div><div><span class="text-gray-500">时段</span> <span class="text-white">14:00-18:00</span></div><div><span class="text-gray-500">工时</span> <span class="text-cyan-400 font-bold">4.0h</span></div></div><div class="text-xs text-gray-500 mb-3">事由：忘打卡</div><div class="flex gap-2 justify-center"><button class="px-5 py-2 bg-green-600/70 rounded-lg text-white text-xs font-medium">确认提交</button><button class="px-4 py-2 bg-gray-700/40 rounded-lg text-gray-400 text-xs">取消</button></div></div>`
-  }
-  else if(m.t==='card-ec'){
-    d.className='msg-card';
-    d.innerHTML=`<div class="bg-gradient-to-br from-green-600/10 to-emerald-600/10 border border-green-500/20 rounded-xl p-4"><div class="text-center mb-3"><div class="text-green-300 text-sm font-semibold">入境卡提交确认</div></div><div class="mb-3"><div class="text-xs text-gray-500 mb-1.5">已上传文件：</div><div class="flex items-center gap-2 bg-dark-800/50 border border-white/[.04] rounded-lg px-3 py-2"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg><span class="text-xs text-white">TDAC_张三_20260516.pdf</span></div></div><div class="flex gap-2 justify-center"><button class="px-5 py-2 bg-green-600/70 rounded-lg text-white text-xs font-medium">确认提交</button><button class="px-4 py-2 bg-gray-700/40 rounded-lg text-gray-400 text-xs">取消</button></div></div>`
-  }
-  c.appendChild(d);c.scrollTop=c.scrollHeight;
-}
-
-function activateRoute(target){
-  // Reset all
-  ['route-att','route-ec'].forEach(id=>{$(id).classList.remove('active')});
-  ['node-att','node-ec','node-gw'].forEach(id=>{$(id).classList.remove('active')});
-
-  if(target==='att'){
-    $('route-att').classList.add('active');
-    $('node-att').classList.add('active');
-    $('node-gw').classList.add('active');
-    $('node-gw').querySelector('rect').setAttribute('fill','rgba(255,165,0,.12)');
-    $('node-gw').querySelector('rect').setAttribute('stroke','rgba(255,165,0,.4)');
-  }else if(target==='ec'){
-    $('route-ec').classList.add('active');
-    $('node-ec').classList.add('active');
-    $('node-gw').classList.add('active');
-    $('node-gw').querySelector('rect').setAttribute('fill','rgba(0,255,136,.12)');
-    $('node-gw').querySelector('rect').setAttribute('stroke','rgba(0,255,136,.4)');
-  }
-  // Reset gw style after animation
-  if(target){
-    setTimeout(()=>{
-      $('node-gw').querySelector('rect').setAttribute('fill','rgba(0,212,255,.08)');
-      $('node-gw').querySelector('rect').setAttribute('stroke','rgba(0,212,255,.3)');
-    },2000);
-  }
-}
-
-let timers=[];
-function clearAll(){
-  timers.forEach(clearTimeout);timers=[];
-  $('chat').innerHTML='';$('tab-flow').innerHTML='';$('tab-state').innerHTML='';$('tab-data').innerHTML='';
-  stepIdx=-1;stateList=[];dataList=[];
-  activateRoute(null);renderSteps();
-}
-
-function runDemo(){
-  clearAll();
-  DEMO.forEach(item=>{
-    const tm=setTimeout(()=>{
-      if(item.chat){
-        const th=$('thk');
-        if(th&&item.chat.t!=='think')th.remove();
-        addChat(item.chat);
-      }
-      if(item.r){
-        if(item.r.step!==undefined&&item.r.step!==stepIdx){stepIdx=item.r.step;renderSteps()}
-        if(item.r.route)activateRoute(item.r.route);
-        if(item.r.state)addState(item.r.state);
-        if(item.r.data)addData(item.r.data);
-      }
-    },item.t);
-    timers.push(tm);
-  });
-}
-
-function switchTab(t,btn){
-  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');
-  $('tab-flow').classList.toggle('hidden',t!=='flow');
-  $('tab-state').classList.toggle('hidden',t!=='state');
-  $('tab-data').classList.toggle('hidden',t!=='data');
-}
-
-// Auto-start
-const demoObs2=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){runDemo();demoObs2.disconnect()}})},{threshold:.1});
-demoObs2.observe(document.getElementById('demo'));
-
-// Smooth scroll
-document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{e.preventDefault();document.querySelector(a.getAttribute('href'))?.scrollIntoView({behavior:'smooth'})})});
-</script>
+<script src="app.js"></script>
 </body>
 </html>
